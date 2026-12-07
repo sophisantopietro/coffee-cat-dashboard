@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Chango&family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap');
+
+:root {
+    --principal-font: "Chango", sans-serif;
+    --secondary-font: "Comic Neue", serif;
+}
+
+body {
+    font-family: var(--secondary-font);
+    display: flex;
+    flex-direction: column;
+    background-color: #c3bfbf;
+}
+body p {
+    font-family: var(--secondary-font);
+    font-size: 1.2rem;
+}
