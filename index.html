@@ -26,6 +26,21 @@
     </header>
     <main>
         <div class="main-container">
+            <section class="links-container" id="links-container">
+                <h2>Mis paginas favoritas:</h2>
+                <div class="link-input-container">
+                    <input type="text" id="name-link-input" placeholder="Nombre de la pagina" />
+
+                    <input type="url" id="link-input" placeholder="Pega URL" />
+                    <button id="add-link">Agregar</button>
+                </div>
+                <div class="link-list-container" id="link-list-container">
+                    <p id="no-links-message" class="no-links-message">No hay links guardados</p>
+                    <p id="error-message" class="error-message"></p>
+                    <ul id="link-list"></ul>
+
+                </div>
+            </section>
             <section class="password-container" id="password-container">
                 <h2>Generador de contraseñas</h2>
                 <div class="password-length-container">
