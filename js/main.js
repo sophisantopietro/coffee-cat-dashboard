@@ -1,4 +1,6 @@
 import callEverySecond from './render-templates/renderWatch.js';
+import './render-templates/renderBackground.js';
+
 import generatePassword from './utils/password-generator.js';
 import linkSave, { loadLinksFromLocalStorage }from './utils/links-saver.js';
 
