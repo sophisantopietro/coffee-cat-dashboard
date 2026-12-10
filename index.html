@@ -14,73 +14,111 @@
         href="https://res.cloudinary.com/fxwfd7eb/image/upload/v1796313373/coffe-cat-logo.jpg">
 </head>
 
-<body>
-    <header id="header">
-        <h1>Tus widgets</h1>
-        <p>Coffee cat dashboard</p>
-        <div class="watch-container" id="watch-container">
-            <span id="time-watch"></span>
-            <span id="date-watch"></span>
+<body class="home-page">
+
+    <header class="site-header" id="header">
+        <div class="header-container">
+            <a href="index.html" class="brand">
+                <img src="https://img.icons8.com/?size=100&id=121409&format=png&color=FFFFFF" alt="Cat Coffee logo"
+                    class="brand-logo">
+                <span class="brand-name">Cat Coffee</span>
+                <img src="https://img.icons8.com/?size=100&id=9199&format=png&color=FFFFFF" alt="" class="brand-paw">
+            </a>
+            <p class="brand-tagline">
+                Good vibes, good code.
+                <img src="https://img.icons8.com/?size=100&id=rHtzZQlZyado&format=png&color=FFFFFF" alt=""
+                    class="tagline-icon">
+            </p>
         </div>
-        <!-- header generado con js -->
     </header>
+
     <main>
         <div class="main-container">
-            <section class="links-container" id="links-container">
-                <h2>Mis paginas favoritas:</h2>
-                <div class="link-input-container">
-                    <input type="text" id="name-link-input" placeholder="Nombre de la pagina" />
 
-                    <input type="url" id="link-input" placeholder="Pega URL" />
-                    <button id="add-link">Agregar</button>
-                </div>
-                <div class="link-list-container" id="link-list-container">
-                    <p id="no-links-message" class="no-links-message">No hay links guardados</p>
-                    <p id="error-message" class="error-message"></p>
-                    <ul id="link-list"></ul>
+            <!-- COLUMNA IZQUIERDA: ENLACES -->
+            <div class="left-column">
+                <section class="links-container" id="links-container">
+                    <h2>Mis páginas favoritas</h2>
 
-                </div>
-            </section>
-            <section class="weather-container" id="weather-container">
-                <h2>Clima</h2>
-                <div class="weather-info">
-                    <p id="weather-location"></p>
-                    <p id="weather-condition"></p>
-                    <img id="weather-icon" src="" alt="Icono del clima" />
-                    <p id="weather-temperature"></p>
-                    <div class="weather-details">
-                        <p id="weather-precipitation"></p>
-                        <p id="weather-humidity"></p>
-                        <p id="weather-wind"></p>
+                    <div class="link-input-container">
+                        <input type="text" id="name-link-input" placeholder="Nombre de la página" />
+                        <input type="url" id="link-input" placeholder="Pega URL" />
+                        <button id="add-link" class="primary-button">Agregar</button>
                     </div>
-                </div>
-                <div class="weather-hourly" id="weather-hourly">
-                    <ul id="hourly-forecast-list"></ul>
-                    <!-- Pronóstico horario generado con JS -->
-                </div>
-            </section>
-            <section class="password-container" id="password-container">
-                <h2>Generador de contraseñas</h2>
-                <div class="password-length-container">
-                    <label for="password-length">Longitud:</label>
-                    <input type="number" id="password-length" name="password-length" step="1" min="12" max="50" value="12">
-                    <button id="generate-password">Generar</button>
-                </div>
-                <div class="password-display">
-                    <input type="text" id="generated-password" readonly>
-                    <button id="copy-password">Copiar</button>
-                    <p id="copy-message" class="copy-message"></p>
-                </div>
-            </section>
+
+                    <div class="link-list-container" id="link-list-container">
+                        <p id="no-links-message" class="no-links-message">
+                            No hay links guardados
+                        </p>
+                        <p id="error-message" class="error-message"></p>
+                        <ul id="link-list"></ul>
+                    </div>
+                </section>
+            </div>
+
+            <!-- COLUMNA DERECHA: WIDGETS -->
+            <div class="right-column">
+
+                <!-- RELOJ -->
+                <section class="clock-widget">
+                    <span class="clock-label">YOUR COZY MOMENT</span>
+                    <div class="watch-container" id="watch-container">
+                        <span id="time-watch"></span>
+                        <span id="date-watch"></span>
+                    </div>
+                </section>
+
+                <!-- CLIMA -->
+                <section class="weather-container" id="weather-container">
+                    <h2>Clima</h2>
+                    <div class="weather-info">
+                        <p id="weather-location"></p>
+                        <p id="weather-condition"></p>
+                        <img id="weather-icon" src="" alt="Icono del clima" />
+                        <p id="weather-temperature"></p>
+
+                        <div class="weather-details">
+                            <p id="weather-precipitation"></p>
+                            <p id="weather-humidity"></p>
+                            <p id="weather-wind"></p>
+                        </div>
+                    </div>
+
+                    <div class="weather-hourly" id="weather-hourly">
+                        <ul id="hourly-forecast-list"></ul>
+                    </div>
+                </section>
+
+                <!-- GENERADOR DE CONTRASEÑAS -->
+                <section class="password-container" id="password-container">
+                    <h2>Generador de contraseñas</h2>
+
+                    <div class="password-length-container">
+                        <label for="password-length">Longitud:</label>
+                        <input type="number" id="password-length" name="password-length" step="1" min="12" max="50"
+                            value="12" />
+                        <button id="generate-password" class="primary-button">Generar</button>
+                    </div>
+
+                    <div class="password-display">
+                        <input type="text" id="generated-password" readonly />
+                        <button id="copy-password" type="button" aria-label="Copiar contraseña"
+                            title="Copiar contraseña">
+                            <img src="https://img.icons8.com/?size=100&id=pNYOTp5DinZ3&format=png&color=FFFFFF" alt="">
+                        </button>
+
+                        <p id="copy-message" class="copy-message"></p>
+                    </div>
+                </section>
+
+            </div>
         </div>
     </main>
+
     <footer id="footer-container" class="footer-container">
-        <!-- footer generado con js -->
-        <a href="link-dashboard.html">Links</a>
-        <a href="password-creator.html">Password</a>
-        <a href="watch.html">Reloj</a>
-        <a href="weather-dashboard.html">Clima</a>
+        <!-- INSERTADO CON JS -->
     </footer>
+
     <script type="module" src="./js/main.js"></script>
 </body>
 

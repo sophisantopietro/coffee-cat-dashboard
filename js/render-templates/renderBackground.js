@@ -18,19 +18,54 @@ export default function getCurrentBackground() {
             ? horaActual >= bg.start && horaActual <= bg.end
             : horaActual >= bg.start || horaActual <= bg.end;
     });
-    const selectedColor = background ? randomColor(background.colors) : null;
-    return selectedColor;
+    const selectedImage = background ? randomBackground(background.images) : null;
+    return selectedImage;
 }
 
-function randomColor(colors) {
-    const randomIndex = Math.floor(Math.random() * colors.length);
-    return colors[randomIndex];
+function randomBackground(images) {
+    const randomIndex = Math.floor(Math.random() * images.length);
+
+    return images[randomIndex];
 }
+// Creamos las dos capas del fondo
+const backgroundContainer = document.createElement('div');
+backgroundContainer.classList.add('background-container');
+
+const layerOne = document.createElement('div');
+const layerTwo = document.createElement('div');
+
+layerOne.classList.add('background-layer');
+layerTwo.classList.add('background-layer');
+
+backgroundContainer.append(layerOne, layerTwo);
+document.body.prepend(backgroundContainer);
+
+// Guardamos las capas en un array
+const layers = [layerOne, layerTwo];
+
+let activeLayer = 0;
+
 function updateBackground() {
-    const backgroundColor = getCurrentBackground();
-    if (backgroundColor) {
-        document.body.style.background = backgroundColor;
-    }
+    const backgroundUrl = getCurrentBackground();
+
+    if (!backgroundUrl) return;
+
+    // Elegimos la capa que no está visible
+    const nextLayer = activeLayer === 0 ? 1 : 0;
+
+    // Cargamos la nueva imagen
+    layers[nextLayer].style.backgroundImage = `url("${backgroundUrl}")`;
+
+    // Mostramos la nueva imagen
+    layers[nextLayer].classList.add('active');
+
+    // Ocultamos la imagen anterior
+    layers[activeLayer].classList.remove('active');
+
+    // Actualizamos la capa activa
+    activeLayer = nextLayer;
 }
-updateBackground(); 
-setInterval(updateBackground, 15000); // Actualiza el fondo cada 15 segundos para reflejar cambios de hora y color.
+
+updateBackground();
+
+setInterval(updateBackground, 15000);
