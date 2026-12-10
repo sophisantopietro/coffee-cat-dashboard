@@ -109,9 +109,7 @@ main {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-
     margin: 0;
-
     font-family: var(--secondary-font);
     font-size: 1.2rem;
     font-weight: 500;
@@ -598,7 +596,7 @@ main {
 .home-page .password-container {
     width: 100%;
     max-width: 100%;
-    padding: 1.2rem;
+    padding: 1.5rem;
 
     border-radius: var(--border-radius);
 
@@ -1383,7 +1381,7 @@ main {
 
     .home-page .header-container {
         padding: 0.5rem 1rem;
-        gap: 1rem;
+        gap: 3rem;
     }
 
     /* CONTENIDO PRINCIPAL */
@@ -1458,7 +1456,8 @@ main {
 
     /* GENERADOR */
     .home-page .password-container {
-        padding: 0.8rem;
+        padding: 1.4rem;
+        padding-bottom: 2rem;
     }
 
     .home-page .password-container h2 {
@@ -1497,6 +1496,9 @@ main {
 
     .site-header {
         justify-content: flex-start;
+    }
+    .site-header .header-container {
+        gap: 3rem;
     }
 
     .brand-logo {

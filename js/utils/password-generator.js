@@ -18,7 +18,7 @@ export default function generatePassword() {
 
         const longitud = Number(passwordLength.value);
         if (!longitud || longitud < 12 || longitud > 50) {
-            showCopyMessage('La longitud de la contraseña debe estar entre 12 y 50 caracteres.');
+            showCopyMessage('Debe estar entre 12 y 50 caracteres.');
             return;
         }
         // Aseguro que al menos un carácter de cada conjunto esté presente -->
