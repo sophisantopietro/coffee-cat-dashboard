@@ -13,6 +13,8 @@ export default function linkSave() {
 
         if (!name || !link) {
             errorMessage.textContent = 'Por favor, completa ambos campos.';
+            errorMessage.ariaLive = 'polite'
+
             setTimeout(() => {
                 errorMessage.textContent = '';
             }, 3000);
@@ -20,6 +22,7 @@ export default function linkSave() {
         }
         if (!isValidURL(link)) {
             errorMessage.textContent = 'Por favor, ingresa una URL válida.';
+            errorMessage.ariaLive = 'polite'
             setTimeout(() => {
                 errorMessage.textContent = '';
             }, 3000);
@@ -33,6 +36,7 @@ export default function linkSave() {
 
             deleteButton.textContent = 'X';
             deleteButton.type = 'button';
+            deleteButton.ariaLabel ="Eliminar"
 
             listItem.textContent = name;
             listItem.href = link;
@@ -97,6 +101,7 @@ export function loadLinksFromLocalStorage() {
 
         deleteButton.textContent = 'X';
         deleteButton.type = 'button';
+        deleteButton.ariaLabel ="Eliminar"
 
         listItem.textContent = link.name;
         listItem.href = link.url;

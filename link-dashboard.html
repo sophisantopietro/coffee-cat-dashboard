@@ -23,13 +23,14 @@
             <h1 class="links-page-title">Mis rincones favoritos</h1>
 
             <section class="links-container" id="links-container">
-
                 <div class="link-input-container">
+                    <label for="name-link-input" class="visually-hidden">Nombre de la pagina</label>
                     <input type="text" id="name-link-input" placeholder="Nombre de la página" />
+
+                    <label for="link-input" class="visually-hidden">Pegar URL</label>
                     <input type="url" id="link-input" placeholder="Pega URL" />
                     <button id="add-link" class="primary-button">Agregar</button>
                 </div>
-
                 <div class="link-list-container" id="link-list-container">
                     <p id="no-links-message" class="no-links-message">No hay links guardados</p>
                     <p id="error-message" class="error-message"></p>

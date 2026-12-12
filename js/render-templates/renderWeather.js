@@ -3,7 +3,7 @@
 
 
 // Función para obtener el clima actual y la previsión por hora
-export default async function obtenerClima() {
+async function obtenerClima() {
     try {
         const { lat, lon } = await obtenerUbicacion();
 
@@ -114,7 +114,7 @@ async function cargarPrevision() {
 }
 
 // Función para renderizar el clima en el DOM
-async function renderClima() {
+export default async function renderWeather() {
     try {
         const clima = await cargarPrevision();
         document.querySelector('#weather-location').textContent = `${clima.localidad}/${clima.pais}`;
@@ -126,16 +126,17 @@ async function renderClima() {
         document.querySelector('#weather-humidity').textContent = `Humedad: ${clima.humedad}%`;
         document.querySelector('#weather-wind').textContent = `Viento: ${clima.viento} km/h`;
 
-        document.querySelector('#hourly-forecast-list').innerHTML = clima.horas.map(hora => `
-      <li class="forecast-hour">
+        const hourlyForecastList = document.querySelector('#hourly-forecast-list');
+
+        if (hourlyForecastList) {
+            hourlyForecastList.innerHTML = clima.horas.map(hora => `<li class="forecast-hour">
         <span class="forecast-time">${hora.hora}</span>
         <img src="https:${hora.icono}" alt="Icono del clima" class="forecast-icon">
         <span class="forecast-temp">${hora.temperatura}°</span>
       </li>
     `).join('');
+        }
     } catch (error) {
         console.error('No se pudo cargar el widget del clima:', error);
     }
 }
-
-renderClima();

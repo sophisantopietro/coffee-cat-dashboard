@@ -34,14 +34,17 @@
 
     <main>
         <div class="main-container">
-
+            <h1 class="visually-hidden">Dashboard con widgets</h1>
             <!-- COLUMNA IZQUIERDA: ENLACES -->
             <div class="left-column">
                 <section class="links-container" id="links-container">
                     <h2>Mis páginas favoritas</h2>
 
                     <div class="link-input-container">
+                        <label for="name-link-input" class="visually-hidden">Nombre de la pagina</label>
                         <input type="text" id="name-link-input" placeholder="Nombre de la página" />
+
+                        <label for="link-input" class="visually-hidden">Pegar URL</label>
                         <input type="url" id="link-input" placeholder="Pega URL" />
                         <button id="add-link" class="primary-button">Agregar</button>
                     </div>
@@ -101,6 +104,7 @@
                     </div>
 
                     <div class="password-display">
+                        <label for="generated-password" class="visually-hidden"> Contraseña generada</label>
                         <input type="text" id="generated-password" readonly />
                         <button id="copy-password" type="button" aria-label="Copiar contraseña"
                             title="Copiar contraseña">
